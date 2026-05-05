@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>浏览器TTS语音测试工具</title>
+    <style>
+        body { padding: 20px; font-family: Arial; max-width: 800px; margin: 0 auto; }
+        .voice-item { padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .controls { margin: 20px 0; }
+        button { padding: 8px 16px; margin: 0 5px; cursor: pointer; }
+        textarea { width: 100%; height: 100px; padding: 10px; margin: 10px 0; }
+        .slider { width: 300px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>浏览器内置TTS语音测试</h1>
+
+    <div class="controls">
+        <label>测试文本：</label>
+        <textarea id="textInput">你好，我是小安医生，很高兴为你提供医疗咨询服务。</textarea>
+
+        <div>
+            <label>语速 (0.1-2.0)：</label>
+            <input type="range" id="rate" class="slider" min="0.1" max="2.0" step="0.1" value="0.9">
+            <span id="rateValue">0.9</span>
+        </div>
+
+        <div>
+            <label>音调 (0.1-2.0)：</label>
+            <input type="range" id="pitch" class="slider" min="0.1" max="2.0" step="0.1" value="1.0">
+            <span id="pitchValue">1.0</span>
+        </div>
+
+        <div>
+            <label>音量 (0-1.0)：</label>
+            <input type="range" id="volume" class="slider" min="0" max="1" step="0.1" value="1.0">
+            <span id="volumeValue">1.0</span>
+        </div>
+
+        <button id="speakBtn">播放语音</button>
+        <button id="stopBtn">停止播放</button>
+    </div>
+
+    <h2>浏览器支持的TTS语音模型列表：</h2>
+    <div id="voiceList"></div>
+
+    <script>
+        // 获取DOM元素
+        const textInput = document.getElementById('textInput');
+        const rateInput = document.getElementById('rate');
+        const pitchInput = document.getElementById('pitch');
+        const volumeInput = document.getElementById('volume');
+        const rateValue = document.getElementById('rateValue');
+        const pitchValue = document.getElementById('pitchValue');
+        const volumeValue = document.getElementById('volumeValue');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const voiceList = document.getElementById('voiceList');
+
+        // 显示滑块值
+        rateInput.addEventListener('input', () => rateValue.textContent = rateInput.value);
+        pitchInput.addEventListener('input', () => pitchValue.textContent = pitchInput.value);
+        volumeInput.addEventListener('input', () => volumeValue.textContent = volumeInput.value);
+
+        // 加载语音列表
+        let voices = [];
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+            voiceList.innerHTML = '';
+
+            // 按语言分组显示
+            const voiceGroups = {};
+            voices.forEach(voice => {
+                if (!voiceGroups[voice.lang]) {
+                    voiceGroups[voice.lang] = [];
+                }
+                voiceGroups[voice.lang].push(voice);
+            });
+
+            // 渲染语音列表
+            for (const lang in voiceGroups) {
+                const langDiv = document.createElement('div');
+                langDiv.innerHTML = `<h3>语言：${lang}</h3>`;
+                voiceList.appendChild(langDiv);
+
+                voiceGroups[lang].forEach(voice => {
+                    const voiceItem = document.createElement('div');
+                    voiceItem.className = 'voice-item';
+                    voiceItem.innerHTML = `
+                        <strong>名称：</strong>${voice.name}<br>
+                        <strong>语音URI：</strong>${voice.voiceURI}<br>
+                        <strong>是否默认：</strong>${voice.default ? '是' : '否'}<br>
+                        <button onclick="testVoice('${voice.name}')">测试这个语音</button>
+                    `;
+                    langDiv.appendChild(voiceItem);
+                });
+            }
+
+            if (voices.length === 0) {
+                voiceList.innerHTML = '<p>⚠️ 你的浏览器不支持Web Speech API，或未安装任何语音包</p>';
+            }
+        }
+
+        // 测试指定语音
+        window.testVoice = function(voiceName) {
+            const voice = voices.find(v => v.name === voiceName);
+            if (!voice) return;
+
+            const utterance = new SpeechSynthesisUtterance(textInput.value);
+            utterance.voice = voice;
+            utterance.rate = parseFloat(rateInput.value);
+            utterance.pitch = parseFloat(pitchInput.value);
+            utterance.volume = parseFloat(volumeInput.value);
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        };
+
+        // 播放按钮
+        speakBtn.addEventListener('click', () => {
+            const utterance = new SpeechSynthesisUtterance(textInput.value);
+            utterance.rate = parseFloat(rateInput.value);
+            utterance.pitch = parseFloat(pitchInput.value);
+            utterance.volume = parseFloat(volumeInput.value);
+
+            // 优先选择中文女声
+            const chineseFemaleVoice = voices.find(v =>
+                v.lang.startsWith('zh') &&
+                (v.name.includes('女') || v.name.includes('Xiaoxiao') || v.name.includes('Xiaoyu'))
+            );
+            if (chineseFemaleVoice) {
+                utterance.voice = chineseFemaleVoice;
+            }
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        });
+
+        // 停止按钮
+        stopBtn.addEventListener('click', () => {
+            window.speechSynthesis.cancel();
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 监听语音列表加载
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+            // 手动触发一次加载
+            loadVoices();
+        });
+    </script>
+</body>
+</html>
