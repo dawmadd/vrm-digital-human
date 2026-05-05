@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="keywords" content="">
+	<meta name="author" content="">
+	<meta name="robots" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="胸片疾病智能诊断平台">
+
+	<!-- PAGE TITLE HERE -->
+	<title>胸片疾病智能诊断平台</title>
+
+	<link href="static/css/smart_wizard.min.css" rel="stylesheet">
+	<!-- Custom Stylesheet -->
+	<!--  Nice Select是jQuery 插件，用于美化下拉框（<select> 元素）	-->
+	<link href="static/css/nice-select.css" rel="stylesheet">
+	<!-- 主样式CSS文件   -->
+	<link href="static/css/style.css" rel="stylesheet">
+
+	<link href="static/css-new/upload.css" rel="stylesheet">
+	<link href="static/css-new/preprocess.css" rel="stylesheet">
+	<link href="static/css-new/predict.css" rel="stylesheet">
+	<link href="static/css-new/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div id="preloader">
+	<div class="waviy">
+		<span style="--i:1">正</span>
+		<span style="--i:2">在</span>
+		<span style="--i:3">加</span>
+		<span style="--i:4">载</span>
+		<span style="--i:5">.</span>
+		<span style="--i:6">.</span>
+		<span style="--i:7">.</span>
+	</div>
+</div>
+
+<!-- 页面主要包装容器，包含所有界面内容	-->
+<div id="main-wrapper">
+	<!-- 导航栏：包含logo	-->
+	<div class="nav-header">
+		<a href="index.html" class="brand-logo">
+			<!--LOGO图标-->
+			<svg class="logo-abbr" width="80" height="80" viewbox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<g clip-path="url(#clip0)">
+					<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="#1362FC"></rect>
+					<circle cx="42" cy="19" r="10" fill="white"></circle>
+					<circle cx="75.5" cy="76.5" r="16.5" fill="#12A7FB"></circle>
+					<circle cx="5.5" cy="1.5" r="17.5" fill="#1362FC"></circle>
+					<circle class="rect-primary-rect-1" cx="5.5" cy="1.5" r="16.5" stroke="white" stroke-opacity="0.66" stroke-width="2"></circle>
+					<path d="M33.7656 87.2159C34.9565 76.5246 37.5874 53.6112 38.5845 47.4881V47.4881C39.1698 43.8941 40.2547 47.2322 39.8692 50.8531C38.9933 59.0813
+					37.1429 74.1221 35.5121 87.4131C33.1225 106.889 33.3507 95.974 33.7635 88.0818" stroke="white" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+				</g>
+				<defs>
+					<clippath id="clip0">
+						<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="white"></rect>
+					</clippath>
+				</defs>
+			</svg>
+			<!--平台名称-->
+			<div class="brand-title" width="123" height="68" viewbox="0 0 123 68" style="display: flex;text-align: center;" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<p style="font-size: 35px;">智诊</p>
+			</div>
+		</a>
+		<div class="nav-control">
+			<div class="hamburger">
+				<span class="line"></span><span class="line"></span><span class="line"></span>
+			</div>
+		</div>
+	</div>
+
+	<div class="header">
+		<div class="header-content">
+			<nav class="navbar navbar-expand">
+				<div class="collapse navbar-collapse justify-content-between">
+					<div class="header-left">
+						<div class="dashboard_bar">
+							咨询助手
+						</div>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</div>
+
+	<!--侧边导航栏-->
+	<div class="deznav">
+		<div class="deznav-scroll">
+			<ul class="metismenu" id="menu">
+				<li><a class="ai-icon" href="index.html" aria-expanded="false">
+					<i class="flaticon-025-dashboard"></i>
+					<span class="nav-text"><strong>疾病诊断</strong></span>
+				</a>
+				</li>
+				<li><a href="eyetables.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-033-feather"></i>
+					<span class="nav-text"><strong>疾病科普</strong></span>
+				</a>
+				</li>
+				<li><a href="graph.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-021-command"></i>
+					<span class="nav-text"><strong>知识图谱</strong></span>
+				</a>
+				</li>
+				<li><a href="chatbot.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-050-info"></i>
+					<span class="nav-text"><strong>咨询助手</strong></span>
+				</a>
+				</li>
+				<!--个人中心-->
+				<li><a href="profile.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-029-ellipsis"></i>
+					<span class="nav-text"><strong>个人中心</strong></span>
+				</a>
+				</li>
+				<!--登录-->
+				<li><a href="login.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-046-home"></i>
+					<span class="nav-text"><strong>登录</strong></span>
+				</a>
+				</li>
+				<!--注册-->
+				<li><a href="register.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-047-home"></i>
+					<span class="nav-text"><strong>注册</strong></span>
+				</a>
+				</li>
+			</ul>
+			<div class="copyright">
+				<p><strong>胸片疾病智能诊断平台</strong></p>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="content-body">
+		<div class="container-fluid">
+			<div class="row page-titles">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">主页</a></li>
+					<li class="breadcrumb-item"><a href="javascript:void(0)">咨询助手</a></li>
+				</ol>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-12">
+					<div class="card chat dz-chat-history-box">
+						<div class="card-header chat-list-header text-center">
+							<div>
+								<h6 class="mb-1" style="font-weight: bolder">医疗咨询</h6>
+							</div>
+							<div class="dropdown">
+								<a href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" viewBox="0 0 24 24"><g stroke="none" fill="none"><rect x="0" y="0" width="24" height="24"></rect><circle fill="#000000" cx="5" cy="12" r="2"></circle><circle fill="#000000" cx="12" cy="12" r="2"></circle><circle fill="#000000" cx="19" cy="12" r="2"></circle></g></svg></a>
+								<ul class="dropdown-menu dropdown-menu-end">
+									<li class="dropdown-item"><i class="fa fa-ban text-primary me-2"></i> 清空历史记录</li>
+								</ul>
+							</div>
+						</div>
+						<div class="card-body msg_card_body dz-scroll" id="DZ_W_Contacts_Body3">
+							<div class="d-flex justify-content-start mb-4">
+								<div class="img_cont_msg">
+									<img src="static/image/bot.png" class="rounded-circle user_img_msg" alt="">
+								</div>
+								<div class="msg_cotainer">
+									你好！😊 有什么我可以帮你的吗？
+								</div>
+							</div>
+							<!-- 消息内容通过JS动态加载 -->
+						</div>
+						<div class="card-footer type_msg">
+							<div class="input-group">
+								<textarea class="form-control" id="user_message" placeholder="输入你的问题..."></textarea>
+								<div class="input-group-append">
+									<button type="button" class="btn btn-primary" id="send_message_btn"><i class="fa fa-location-arrow"></i></button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+</div>
+
+<!-- Required vendors -->
+<script src="./static/js/global.min.js"></script>
+<script src="./static/js/bootstrap-select.min.js"></script>
+<script src="./static/js/jquery.nice-select.min.js"></script>
+<script src="./static/js/Chart.bundle.min.js"></script>
+<script src="./static/js/lightgallery-all.min.js"></script>
+<script src="./static/js/custom.min.js"></script>
+<script src="./static/js/deznav-init.js"></script>
+<script src="./static/js/demo.js"></script>
+<script src="./static/js/styleSwitcher.js"></script>
+
+
+<!-- Markdown 渲染器 -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<!-- XSS 防护 -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+
+<!-- 自定义js文件	-->
+<script src="static/js-new/chat.js"></script>
+
+</body>
+</html>

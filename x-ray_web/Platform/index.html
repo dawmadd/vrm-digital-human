@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="keywords" content="">
+	<meta name="author" content="">
+	<meta name="robots" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="胸片疾病智能诊断平台">
+
+	<!-- PAGE TITLE HERE -->
+	<title>胸片疾病智能诊断平台</title>
+
+	<!-- Form step -->
+	<!--  smart_wizard是jQuery 插件，用于创建分步的用户界面	-->
+	<link href="static/css/smart_wizard.min.css" rel="stylesheet">
+	<!-- Custom Stylesheet -->
+	<!--  Nice Select是jQuery 插件，用于美化下拉框（<select> 元素）	-->
+	<link href="static/css/nice-select.css" rel="stylesheet">
+	<!-- 主样式CSS文件   -->
+	<link href="static/css/style.css" rel="stylesheet">
+
+	<!-- 新增css -->
+	<link href="static/css-new/upload.css" rel="stylesheet">
+	<link href="static/css-new/preprocess.css" rel="stylesheet">
+	<link href="static/css-new/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!--*******************
+    Preloader start
+********************-->
+<!-- 预加载动画区域：显示Loading...	-->
+<div id="preloader">
+	<div class="waviy">
+		<span style="--i:1">正</span>
+		<span style="--i:2">在</span>
+		<span style="--i:3">加</span>
+		<span style="--i:4">载</span>
+		<span style="--i:5">.</span>
+		<span style="--i:6">.</span>
+		<span style="--i:7">.</span>
+	</div>
+</div>
+<!--*******************
+    Preloader end
+********************-->
+
+
+<!--**********************************
+    Main wrapper start
+***********************************-->
+<!-- 页面主要包装容器，包含所有界面内容	-->
+<div id="main-wrapper">
+
+	<!--**********************************
+        Nav header start
+    ***********************************-->
+	<!-- 导航栏：包含logo	-->
+	<div class="nav-header">
+		<a href="index.html" class="brand-logo">
+			<!--LOGO图标-->
+			<svg class="logo-abbr" width="80" height="80" viewbox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<g clip-path="url(#clip0)">
+					<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="#1362FC"></rect>
+					<circle cx="42" cy="19" r="10" fill="white"></circle>
+					<circle cx="75.5" cy="76.5" r="16.5" fill="#12A7FB"></circle>
+					<circle cx="5.5" cy="1.5" r="17.5" fill="#1362FC"></circle>
+					<circle class="rect-primary-rect-1" cx="5.5" cy="1.5" r="16.5" stroke="white" stroke-opacity="0.66" stroke-width="2"></circle>
+					<path d="M33.7656 87.2159C34.9565 76.5246 37.5874 53.6112 38.5845 47.4881V47.4881C39.1698 43.8941 40.2547 47.2322 39.8692 50.8531C38.9933 59.0813
+					37.1429 74.1221 35.5121 87.4131C33.1225 106.889 33.3507 95.974 33.7635 88.0818" stroke="white" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+				</g>
+				<defs>
+					<clippath id="clip0">
+						<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="white"></rect>
+					</clippath>
+				</defs>
+			</svg>
+
+			<div class="brand-title d-none d-lg-flex" style="text-align: center;">
+				<p style="font-size: 35px;">智诊</p>
+			</div>
+		</a>
+		<div class="nav-control">
+			<div class="hamburger">
+				<span class="line"></span><span class="line"></span><span class="line"></span>
+			</div>
+		</div>
+	</div>
+	<!--**********************************
+        Nav header end
+    ***********************************-->
+
+	<!--**********************************
+        Header start
+    ***********************************-->
+	<div class="header">
+		<div class="header-content">
+			<!--导航条-->
+			<nav class="navbar navbar-expand">
+				<div class="collapse navbar-collapse justify-content-between">
+					<div class="header-left">
+						<!--导航栏标题-->
+						<div class="dashboard_bar">
+							胸部x光疾病诊断
+						</div>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</div>
+	<!--**********************************
+        Header end ti-comment-alt
+    ***********************************-->
+
+	<!--**********************************
+        Sidebar start
+    ***********************************-->
+	<!--侧边导航栏-->
+	<div class="deznav">
+		<div class="deznav-scroll">
+			<ul class="metismenu" id="menu">
+				<li><a class="ai-icon" href="index.html" aria-expanded="false">
+					<i class="flaticon-025-dashboard"></i>
+					<span class="nav-text"><strong>疾病诊断</strong></span>
+				</a>
+					<!--                        <ul aria-expanded="false">-->
+					<!--							&lt;!&ndash;首页导航栏链接&ndash;&gt;-->
+					<!--							<li><a href="index.html">疾病诊断</a></li>-->
+					<!--							<li><a href="#">眼疾科普</a></li>-->
+					<!--							&lt;!&ndash; ...... &ndash;&gt;-->
+					<!--						</ul>-->
+				</li>
+				<li><a href="eyetables.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-033-feather"></i>
+					<span class="nav-text"><strong>常见疾病科普</strong></span>
+				</a>
+				</li>
+				<li><a href="graph.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-021-command"></i>
+					<span class="nav-text"><strong>知识图谱</strong></span>
+				</a>
+				</li>
+				<li><a href="chatbot.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-050-info"></i>
+					<span class="nav-text"><strong>咨询助手</strong></span>
+				</a>
+				</li>
+
+				<li><a href="profile.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-029-ellipsis"></i>
+					<span class="nav-text"><strong>个人中心</strong></span>
+				</a>
+				</li>
+				<!--登录-->
+				<li><a href="login.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-046-home"></i>
+					<span class="nav-text"><strong>登录</strong></span>
+				</a>
+				</li>
+				<!--注册-->
+				<li><a href="register.html" class="ai-icon" aria-expanded="false">
+					<i class="flaticon-047-home"></i>
+					<span class="nav-text"><strong>注册</strong></span>
+				</a>
+				</li>
+			</ul>
+			<div class="copyright">
+				<p><strong>胸片疾病智能诊断平台</strong></p>
+
+			</div>
+		</div>
+	</div>
+	<!--**********************************
+        Sidebar end
+    ***********************************-->
+
+	<!--**********************************
+        Content body start
+    ***********************************-->
+	<!--界面主体部分-->
+	<div class="content-body" id="contentBody">
+		<div class="container-fluid">
+			<div class="row page-titles">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item active"><a href="javascript:void(0)">主页</a></li>
+					<li class="breadcrumb-item"><a href="javascript:void(0)">疾病诊断</a></li>
+				</ol>
+			</div>
+			<!-- row -->
+			<div class="row">
+				<div class="col-xl-12 col-xxl-12">
+					<div class="card">
+						<div class="card-header">
+							<h4 class="card-title">胸片疾病检测步骤</h4>
+						</div>
+						<div class="card-body">
+							<div id="smartwizard" class="form-wizard order-create">
+								<ul class="nav nav-wizard">
+									<!--步骤1 上传图片-->
+									<li><a class="nav-link" href="#wizard_Upload">
+										<span>1</span>
+									</a></li>
+
+									<li><a class="nav-link" href="#wizard_Predict">
+										<span>2</span>
+									</a></li>
+								</ul>
+								<div class="tab-content" id="wizard-tab-content">
+									<div id="wizard_Upload" class="tab-pane" role="tabpanel">
+										<!-- 此处写相关信息与图片上传的相关代码 -->
+										<div class="card">
+											<div class="card-header d-flex justify-content-between align-items-center">
+												<h3 class="card-title mb-0">步骤1：上传信息</h3>
+												<div class="basic-dropdown">
+													<div class="dropdown">
+														<button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+															上传图像
+														</button>
+														<div class="dropdown-menu" style="margin: 0px;">
+															<a class="dropdown-item" onclick="showUploadOptions('single')">上传胸片图像</a>
+<!--															<a class="dropdown-item" onclick="showUploadOptions('batch')">批量上传</a>-->
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="card-body">
+												<div class="basic-form">
+													<form action="/upload" method="post" enctype="multipart/form-data">
+														<!-- 信息填写 -->
+														<div class="row">
+															<div class="mb-3 col-md-6">
+																<label class="form-label">姓名</label>
+																<input type="text" class="form-control" name="name" placeholder="您的姓名">
+															</div>
+															<div class="mb-3 col-md-6">
+																<label class="col-form-label col-sm-3 pt-0">性别</label>
+																<div class="mb-3 mb-0" style="display: flex;">
+																	<label class="radio-inline me-3" style="display: flex; align-items: flex-end; height: 50px; width: 60px;">
+																		<input type="radio" name="gender" value="male" style="margin-right: 10px;"> 男
+																	</label>
+																	<label class="radio-inline me-3" style="display: flex; align-items: flex-end; height: 50px; width: 40px;">
+																		<input type="radio" name="gender" value="female" style="margin-right: 10px;"> 女
+																	</label>
+																</div>
+															</div>
+															<div class="mb-3 col-md-6">
+																<label class="form-label">联系方式</label>
+																<input type="tel" class="form-control" name="contact" placeholder="您的联系方式">
+															</div>
+															<div class="mb-3 col-md-6">
+																<label class="form-label">年龄</label>
+																<div class="col-6 col-sm-4 mb-2">
+																	<div class="mb-3">
+																		<input class="form-control" value="20" type="number" name="age" id="input1">
+																	</div>
+																</div>
+															</div>
+														</div>
+														<!-- 图像上传 -->
+														<div class="row">
+															<div class="upload-container">
+																<div class="upload-buttons">
+																	<div id="upload-options">
+																		<!-- 默认隐藏 -->
+																		<div id="single-upload" class="input-group mb-3 mt-3" style="display: none;">
+																			<label for="chestXRayUpload">胸片图像</label>
+																			<div class="form-file" style="width: 100%; display: inline-block;">
+																				<input type="file" id="chestXRayUpload" name="chestXRayUpload" class="form-file-input form-control" onchange="displayImage('chestXRayUpload', 'chest-xray-images')">
+																			</div>
+																		</div>
+																		<div id="batch-upload" class="input-group mb-3 mt-3" style="display: none;">
+																			<label for="batchUpload">批量上传</label>
+																			<input type="file" id="batchUpload" name="batchUpload" webkitdirectory directory multiple>
+																		</div>
+																	</div>
+																	<!-- 添加用于展示上传图像的区域 -->
+																	<div id="image-display" class="row mt-3">
+																		<div class="col-md-12">
+																			<h4>胸片图像预览</h4>
+																			<div id="chest-xray-images" class="image-container"></div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+
+														<div class="mb-3">
+															<div class="form-check">
+																<input class="form-check-input" type="checkbox" name="agreement" checked>
+																<label class="form-check-label">
+																	您同意使用您的信息进行检测
+																</label>
+															</div>
+															<div class="d-flex justify-content-end">
+																<button type="submit" class="btn btn-primary">确认</button>
+															</div>
+														</div>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div id="wizard_Predict" class="tab-pane" role="tabpanel">
+										<!-- 检测结果相关代码 -->
+										<div class="row">
+											<div class="col-12 mb-4">
+												<div class="card">
+													<div class="card-header d-flex justify-content-between align-items-center">
+														<h4 class="card-title mb-0">步骤2：疾病检测</h4>
+														<button class="btn btn-primary" id="startPredictBtn">
+															<i class="fas fa-play"></i> 开始检测
+														</button>
+													</div>
+													<div class="card-body">
+														<!-- 模型选择 -->
+														<div class="model-selection mb-4">
+															<label class="form-label">选择权重：</label>
+															<select class="form-select" id="modelSelect">
+																<option value="ResNet50">densenet121</option>
+<!--																<option value="EfficientNet">EfficientNet</option>-->
+															</select>
+														</div>
+
+														<!-- 预测结果展示 -->
+														<div class="prediction-results">
+															<!-- 表格形式显示结果 -->
+															<div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+																<table class="table table-bordered table-hover">
+																	<thead class="table-light sticky-top bg-light">
+																	<tr>
+																		<th style="min-width: 100px;">姓名</th>
+																		<th style="min-width: 150px;">胸片图片</th>
+																		<th style="min-width: 150px;">识别结果</th>
+<!--																		<th style="min-width: 80px;">详情</th>-->
+																	</tr>
+																	</thead>
+																	<tbody id="predictionDetails">
+																	<!-- 预测结果将通过JS动态添加 -->
+																	</tbody>
+																</table>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--**********************************
+        Content body end
+    ***********************************-->
+
+
+	<!--**********************************
+        Footer start
+    ***********************************-->
+
+	<!--**********************************
+        Footer end
+    ***********************************-->
+
+</div>
+<!--**********************************
+    Main wrapper end
+***********************************-->
+
+<!--**********************************
+    Scripts
+***********************************-->
+<!--所有依赖的js文件-->
+
+<!-- Required vendors -->
+<script src="static/js/global.min.js"></script>
+
+<script src="static/js/jquery.steps.min.js"></script>
+<script src="static/js/jquery.validate.min.js"></script>
+<!-- Form validate init -->
+<script src="static/js/jquery.validate-init.js"></script>
+
+
+<!-- Form Steps -->
+<script src="static/js/jquery.smartWizard.js"></script>
+<script src="static/js/jquery.nice-select.min.js"></script>
+
+<script src="static/js/custom.min.js"></script>
+<script src="static/js/deznav-init.js"></script>
+<script src="static/js/demo.js"></script>
+<script src="static/js/styleSwitcher.js"></script>
+
+<!-- PDF生成库 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+
+
+<!--自己编写的js文件-->
+<script src="static/js-new/upload.js"></script>
+<script src="static/js-new/preprocess.js"></script>
+<script src="static/js-new/predict.js"></script>
+<script src="static/js-new/report.js"></script>
+
+<script>
+	// 等待所有资源加载完成
+	window.addEventListener('load', function() {
+		console.log('页面完全加载完成');
+
+		// 初始化 SmartWizard
+		$('#smartwizard').smartWizard();
+
+		// 确保所有DOM元素都已经准备好
+		if (typeof initPredictPage === 'function') {
+			console.log('初始化预测页面');
+			initPredictPage();
+		} else {
+			console.error('initPredictPage 函数未定义');
+		}
+
+		// 检查必要的DOM元素
+		const elements = {
+			startPredictBtn: document.getElementById('startPredictBtn'),
+			modelSelect: document.getElementById('modelSelect'),
+			predictionDetails: document.getElementById('predictionDetails')
+		};
+
+		// 验证所有必要的DOM元素
+		Object.entries(elements).forEach(([name, element]) => {
+			if (!element) {
+				console.error(`${name} 元素未找到`);
+			} else {
+				console.log(`${name} 元素已找到`);
+			}
+		});
+	});
+</script>
+
+</body>
+
+</html>

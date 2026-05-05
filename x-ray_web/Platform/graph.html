@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="keywords" content="">
+	<meta name="author" content="">
+	<meta name="robots" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Chest X-ray Disease Intelligent Diagnosis Platform">
+
+	<!-- PAGE TITLE HERE -->
+	<title>Chest X-ray Disease Intelligent Diagnosis Platform</title>
+
+	<link href="https://unpkg.com/vis-network/styles/vis-network.css" rel="stylesheet" />
+	<link href="./static/css/select2.min.css" rel="stylesheet">
+	<link href="./static/css/chartist.min.css" rel="stylesheet">
+	<link href="./static/css/nice-select.css" rel="stylesheet">
+	<link href="./static/css/lightgallery.min.css" rel="stylesheet">
+    <link href="./static/css/style.css" rel="stylesheet">
+	<!-- Other styles and scripts -->
+	<link href="https://unpkg.com/vis-network/styles/vis-network.css" rel="stylesheet" />
+	<link href="./static/css/style.css" rel="stylesheet">
+
+<!--	<script>-->
+<!--		// Detect forced color mode and adjust styles-->
+<!--		if (window.matchMedia('(forced-colors: active)').matches) {-->
+<!--			document.body.style.forcedColorAdjust = "none";-->
+<!--		}-->
+<!--	</script>-->
+
+</head>
+
+<body>
+
+    <!--*******************
+        Preloader start
+    ********************-->
+    <div id="preloader">
+        <div class="waviy">
+			   <span style="--i:1">L</span>
+			   <span style="--i:2">o</span>
+			   <span style="--i:3">a</span>
+			   <span style="--i:4">d</span>
+			   <span style="--i:5">i</span>
+			   <span style="--i:6">n</span>
+			   <span style="--i:7">g</span>
+			   <span style="--i:8">.</span>
+			   <span style="--i:9">.</span>
+			   <span style="--i:10">.</span>
+			</div>
+    </div>
+    <!--*******************
+        Preloader end
+    ********************-->
+
+
+    <!--**********************************
+        Main wrapper start
+    ***********************************-->
+    <!-- Main page wrapper, contains all interface content	-->
+    <div id="main-wrapper">
+
+        <!--**********************************
+            Nav header start
+        ***********************************-->
+			<!-- Navigation bar: contains logo	-->
+       <div class="nav-header">
+            <a href="index.html" class="brand-logo">
+					<!--LOGO icon-->
+					<svg class="logo-abbr" width="80" height="80" viewbox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<g clip-path="url(#clip0)">
+						<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="#1362FC"></rect>
+						<circle cx="42" cy="19" r="10" fill="white"></circle>
+						<circle cx="75.5" cy="76.5" r="16.5" fill="#12A7FB"></circle>
+						<circle cx="5.5" cy="1.5" r="17.5" fill="#1362FC"></circle>
+						<circle class="rect-primary-rect-1" cx="5.5" cy="1.5" r="16.5" stroke="white" stroke-opacity="0.66" stroke-width="2"></circle>
+						<path d="M33.7656 87.2159C34.9565 76.5246 37.5874 53.6112 38.5845 47.4881V47.4881C39.1698 43.8941 40.2547 47.2322 39.8692 50.8531C38.9933 59.0813
+						37.1429 74.1221 35.5121 87.4131C33.1225 106.889 33.3507 95.974 33.7635 88.0818" stroke="white" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"></path>
+						</g>
+						<defs>
+						<clippath id="clip0">
+						<rect class="rect-primary-rect" width="80" height="80" rx="16" fill="white"></rect>
+						</clippath>
+						</defs>
+					</svg>
+					<!--Platform Name-->
+					<div class="brand-title" width="123" height="68" viewbox="0 0 123 68" style="display: flex;text-align: center;" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<p style="font-size: 35px;">CXR-Diag</p>
+					</div>
+            </a>
+				<div class="nav-control">
+                    <div class="hamburger">
+                        <span class="line"></span><span class="line"></span><span class="line"></span>
+                    </div>
+                </div>
+            </div>
+
+			<div class="header">
+                <div class="header-content">
+                    <nav class="navbar navbar-expand">
+                        <div class="collapse navbar-collapse justify-content-between">
+                            <div class="header-left">
+								<div class="dashboard_bar">
+                                Knowledge Graph
+                            </div>
+                            </div>
+                        </div>
+					</nav>
+				</div>
+			</div>
+
+            <!--Sidebar navigation-->
+            <div class="deznav">
+                <div class="deznav-scroll">
+					<ul class="metismenu" id="menu">
+                        <li><a class="ai-icon" href="index.html" aria-expanded="false">
+								<i class="flaticon-025-dashboard"></i>
+								<span class="nav-text"><strong>Disease Diagnosis</strong></span>
+							</a>
+                        </li>
+						<li><a href="eyetables.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-033-feather"></i>
+								<span class="nav-text"><strong>Disease Encyclopedia</strong></span>
+							</a>
+						</li>
+						<li><a href="graph.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-021-command"></i>
+								<span class="nav-text"><strong>Knowledge Graph</strong></span>
+							</a>
+						</li>
+						<li><a href="chatbot.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-050-info"></i>
+								<span class="nav-text"><strong>Consultation Agent</strong></span>
+							</a>
+						</li>
+						<!--Personal Center-->
+						<li><a href="profile.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-029-ellipsis"></i>
+								<span class="nav-text"><strong>Profile</strong></span>
+							</a>
+						</li>
+						<!--Login-->
+						<li><a href="login.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-046-home"></i>
+								<span class="nav-text"><strong>Login</strong></span>
+							</a>
+						</li>
+						<!--Register-->
+						<li><a href="register.html" class="ai-icon" aria-expanded="false">
+								<i class="flaticon-047-home"></i>
+								<span class="nav-text"><strong>Register</strong></span>
+							</a>
+						</li>
+	                </ul>
+				</div>
+            </div>
+
+			<div class="content-body">
+                <div class="container-fluid">
+
+
+					<div class="row page-titles">
+						<ol class="breadcrumb">
+							<li class="breadcrumb-item active"><a href="javascript:void(0)">Home</a></li>
+							<li class="breadcrumb-item"><a href="javascript:void(0)">Knowledge Graph</a></li>
+						</ol>
+                    </div>
+                    <!-- row -->
+                    <div class="row">
+                        <div class="col-lg-8">
+							<div class="card">
+								<div class="card-body">
+									<div id="graph">
+										<!-- Knowledge Graph display area -->
+										<h5 class="text-muted">Graph Visualization</h5>
+	            						<div id="graph-content" style="height: 520px; width: 100%;"></div>
+									</div>
+								</div>
+							</div>
+                        </div>
+						<div class="col-lg-4">
+							<div class="card">
+                                <div class="card-body">
+                                    <div class="mb-4">
+                                        <h4 class="card-title">Graph Query Filters</h4>
+                                        <p>Enter a keyword and select a node category and relationship type to display a filtered knowledge graph.</p>
+                                    </div>
+									<!-- Keyword: Input box -->
+									<p class="mt-3">Keyword:</p>
+									<input type="text" id="keyword" class="form-control" placeholder="Enter keyword">
+
+									<!-- Category: Single choice -->
+									<p class="mt-3">Node Category:</p>
+									<select id="single-select" class="form-control">
+                                        <option value="Disease">Disease</option>
+                                        <option value="Drugs">Drugs</option>
+										<option value="Food">Food</option>
+										<option value="Complications">Complications</option>
+										<option value="Department">Department</option>
+										<option value="Symptom">Symptom</option>
+										<option value="Treatment">Treatment</option>
+                                    </select>
+									<br><br>
+
+									<!-- Relationship Type: Multiple choice -->
+									<p class="mt-3">Relationship Type:</p>
+                                    <select id="multi-value-select" multiple="multiple" class="form-control">
+										<option selected="selected" value="Recommended Diet">Recommended Diet</option>
+										<option selected="selected" value="Restricted Diet">Restricted Diet</option>
+										<option selected="selected" value="Common Drugs">Common Drugs</option>
+										<option selected="selected" value="Department">Department</option>
+										<option selected="selected" value="Symptoms">Symptoms</option>
+										<option selected="selected" value="Complications">Complications</option>
+										<option selected="selected" value="Treatment">Treatment</option>
+										<option selected="selected" value="Infectivity">Infectivity</option>
+                                    </select>
+									<br><br>
+									<button type="button" class="btn btn-primary mt-4" id="search-graph">Query</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+		<!--jQuery first load -->
+		<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+		<!--Bootstrap, plugin library load order -->
+		<script src="./static/js/global.min.js"></script>
+		<script src="./static/js/bootstrap-select.min.js"></script>
+		<script src="./static/js/jquery.nice-select.min.js"></script>
+		<script src="./static/js/Chart.bundle.min.js"></script>
+		<script src="./static/js/lightgallery-all.min.js"></script>
+		<script src="./static/js/select2.full.min.js"></script>
+
+		<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vis-network@9.0.4/dist/vis-network.min.js"></script>
+	<!--	<script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>-->
+	<!--	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>-->
+
+		<!-- Custom initialization script after plugins -->
+		<script src="./static/js/select2-init.js"></script>
+		<script src="./static/js/custom.min.js"></script>
+		<script src="./static/js/deznav-init.js"></script>
+		<script src="./static/js/demo.js"></script>
+		<script src="./static/js/styleSwitcher.js"></script>
+
+		<!-- Custom graph script (last to load) -->
+		<script src="./static/js-new/graph.js"></script>
+</body>
+</html>
